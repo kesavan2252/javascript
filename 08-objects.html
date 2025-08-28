@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>Objects</title>
+    </head>
+    <body>
+
+        
+        <script>
+            /*
+        const product = {
+            name:'sandals',
+            price:12.90,
+        };
+        console.log(product);
+        console.log(product.name);
+        console.log(product.price);
+        
+        product.name = '01';
+        console.log(product.name);
+        */
+       /*
+       const product2 = {
+        name : 'sandals',
+        ['price']: 12.90, // using computed property name
+        'in stock': 10, // using space in property name
+        getPrice: function() { // method to get price
+            return this.price;
+        },
+        fun : function() { // another method
+            console.log('This is a function inside an object');
+        }
+       }
+       console.log(product2);
+       console.log(product2.name);
+       console.log(product2.fun());
+       console.log(product2['in stock']); // accessing property with space
+       // we use the builtin json object convertion using this
+       console.log(JSON.stringify(product2)); //in this function is not supported by JSON.stringify
+       console.log(product2.getPrice()); // calling the method to get price 
+         console.log(product2['getPrice']()); // calling the method to get price using computed property name
+       // now we reverse the process of the javascript object to JSON
+         const jsonProduct = JSON.stringify(product2);
+            console.log(jsonProduct);
+         // and now we convert the JSON back to a javascript object
+         const parsedProduct = JSON.parse(jsonProduct);
+         console.log(parsedProduct); // this is a javascript object again
+         console.log(parsedProduct.name); // accessing the property of the javascript object
+        */
+       /*
+       // now we know about the local storage 
+       localStorage.setItem('message','hellow');
+       console.log(localStorage.getItem('message')); // this will return the value of the key 'message'
+        // now we implement this in the rockpaper scissor game 
+        
+       //Auto-boxing
+       console.log('heloooo'.toUpperCase()); // in this the string is automatically convert as a special object we use the methods 
+       console.log('heloooo'.length);
+       console.log('heloooo'.charAt(0));
+       */
+      const object1 = {
+          message:'helooo'
+      }
+      const object2 = object1;
+      
+      const object3 = {
+        message:'helooo'
+      }
+
+      //we can compare the both object3 and object1 is shows false because both object 
+      // are reference the different point so it will false but if we compare the object1 and object2 it will be true both are point the same 
+
+      const object4 = {
+        message : 'helooo',
+        price : 123
+      }
+      //const message = object4.message; // direct method 
+      // by using the destructing shortcut 
+      const {message,price} = object4; // both are same 
+      console.log(message); // this will print the message 'helooo'
+
+      console.log(object1 === object2); // true
+      //destructing
+      const object5 = {
+        //message : message //we call the message property from another by shot
+        message,
+        // method : function function1() {
+        //     console.log('message');
+        // }
+        // we can use the method as a shortcut from above
+        method() {
+          console.log('message');
+        }
+        
+      };
+      object5.method();
+       </script>
+    </body>
+    </html>

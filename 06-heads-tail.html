@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>Head Tail</title>
+    </head>
+    <body>
+            <p>Head - Tails</p>
+        <button onClick = "
+        let randomNumber = Math.random();
+        let computerMove = '';
+        
+        if (randomNumber >=0 && randomNumber < 0.5) {
+            computerMove = 'Head';
+        } else if (randomNumber >=0.5 && randomNumber < 1) {
+            ComputerMove = 'Tail';
+        }
+
+        let guess = '';
+
+        if (computerMove === 'Head' ) {
+            guess = 'You win!';
+        } else {
+            guess = ' You Lose !';
+        }
+        alert(`You pick Head.  ${guess}`);
+        ">
+            Head
+        </button>
+
+        <button onclick=" 
+        randomNumber = Math.random();
+        computerMove = '';
+        
+        if (randomNumber >=0 && randomNumber < 0.5) {
+            computerMove = 'Head';
+        } else if (randomNumber >=0.5 && randomNumber < 1) {
+            ComputerMove = 'Tail';
+        }
+
+        guess = '';
+
+        if ( computerMove === 'Tail') {
+            guess = 'You win!';
+        } else {
+            guess = ' You Lose !';
+        }
+        alert(`You pick Tail .  ${guess}`);
+        
+        "
+        >
+            Tail
+        </button>
+        <script>
+
+        </script>
+    </body>
+</html>    

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Arrays and Loops</title>
+</head>
+<body>
+    <h1>Arrays and Loops</h1>
+    <p>This page will demonstrate the use of arrays and loops in JavaScript.</p>    
+
+    <script>
+        /*
+        // Define an array of numbers
+        const numbers = [1, 2, 3, 4, 5];
+        console.log("Original array:", numbers);
+        numbers[2] = 10; // Change the third element
+        console.log("Modified array:", numbers);
+        [12,35.23,"text",[1,2,3]]
+        //check the type of the array
+        console.log(typeof[1,2]);
+        //to check if it is array or not 
+        console.log(Array.isArray([1,2,3]));
+        // to add the value in the array
+        numbers.push(6);
+        console.log("Array after push:", numbers);
+        // to check the length of the array
+        console.log("Length of array:", numbers.length);
+        // to remove the element from range we use the splice method
+        numbers.splice(1, 2); // Remove 2 elements starting from index 1
+        console.log("Array after splice:", numbers);
+
+       */
+      /*
+      //NOw we move to the loops
+        let i = 1;
+        while(i <= 5) {
+            console.log("While loop iteration:", i);
+            i++;
+        }
+        for(let j = 1; j <= 5; j++) {
+            console.log("For loop iteration:", j);
+        }
+        //example for while loop why is it non standard loop 
+        let random = 0;
+        while(random <= 0.5) {
+            console.log("Random number:", random);
+            random = Math.random(); // Generate a random number between 1 and 10
+        }
+        console.log("Final random number:", random);
+        */
+       /*
+       //example of loop through arrays
+       const fruits = [
+        "apple", 
+        "banana", 
+        "cherry"
+        ];
+        for(let i = 0; i < fruits.length; i++) {
+            //console.log("Fruit at index", i, "is", fruits[i]);
+            const value = fruits[i];
+            console.log(`Fruit at index ${i} is ${value}`);
+        }
+         */
+        //using accumulator pattern
+        const nums = [1,1,4];
+        let total = 0; //accumulator variable
+        // Loop through the nums array and calculate the total
+        for(let i = 0; i < nums.length; i++) {
+            total += nums[i]; // Add each number to the total
+        }
+        console.log("Total of nums:", total);
+
+        // to double the value in the nums array
+        const doubled = []; // Array to hold the doubled values
+        for(let i = 0;i<nums.length;i++){
+            const num = nums[i];
+            doubled.push(num * 2); //it doubles the value and push it to the new array
+        }
+        console.log("Doubled values:", doubled);
+        //array
+        // Array is also a object type and 
+        // it is a collection of values
+        const numbers = [1, 2, 3, 4, 5];
+        const numbers2 = numbers; // Copying the reference of the array
+        console.log("Original array:", numbers); // Original array is also modified
+        numbers2.push(6); // Modifying the second array
+        // it will modify the original array because both variables point to the same array in memory
+        console.log("Copied array:", numbers2); // Copied array reflects the change
+        // To create a copy of the array, we can use the slice method
+        const numbersCopy = numbers.slice(); // Create a shallow copy of the array
+        numbersCopy.push(7); // Modifying the copied array
+        console.log(numbersCopy); // Copied array is modified
+        // break and continue statements
+        for(let i = 0; i < numbers.length; i++) {
+            if(numbers[i] === 3) {
+                console.log("Found 3, breaking the loop.");
+                break; // Exit the loop when we find the number 3
+            }
+            console.log("Current number:", numbers[i]);
+        }
+        for(let i = 0; i < numbers.length; i++) {
+            if(numbers[i] === 3) {
+                console.log("Skipping 3.");
+                continue; // Skip the number 3 and continue with the next iteration
+            }
+            console.log("Current number:", numbers[i]);
+        }
+
+    </script>
+</body>
+</html>

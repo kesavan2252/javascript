@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>DOM-Projects</title>
+    </head>
+    <body>
+       <p>YouTube Subscribe Button</p>
+       <button onClick = " 
+       subscribe();
+       "
+        class = "js-buttonElement-button">Subscribe</button>
+
+
+
+        <p>Rock Paper Scissor</p>
+        <a href="./09-rock-paper-scissor-DOM.html">click here</a>
+        
+        <p>Amazon Shipping Calculator</p>
+        <p>Orders under $40 = Extra $10 for shipping.</p>
+        <p>Orders over $40 = Free Shipping</p>
+        <input placeholder="cost of order" class="js-shipping-input" onkeydown="
+        handlekeypress(event);" /> 
+        <button onclick="calculate();">Calculate</button>
+        <p class = "js-shipping-cost"></p>
+        
+        
+        <script>
+
+
+        function handlekeypress(event){
+            if(event.key === 'Enter'){
+                calculate();
+            }
+        }
+       function subscribe(){
+        // This function will toggle the button text between 'Subscribe' and 'Subscribed'
+       // It uses the class selector to find the button element and change its innerHTML
+       // The button will change its text when clicked
+       // in this we use the innerHTML but if we add spaces we cannot get the output so use the innerTEXT
+       const buttonElement = document.querySelector('.js-buttonElement-button');
+       
+       
+       if(buttonElement.innerText === 'Subscribe') {
+            buttonElement.innerHTML = 'Subscribed';
+        } else {
+            buttonElement.innerHTML = 'Subscribe';
+        }
+       }
+
+       function calculate(){
+           const inputElement = document.querySelector('.js-shipping-input');
+           let cost = Number(inputElement.value); //in this we normally get the value from the dom is string so we can convert this into the number its called type coercion
+           if(cost < 40){
+             cost = cost + 10;
+             
+            } else if(cost>40) {
+                cost = cost;
+            }
+            document.querySelector('.js-shipping-cost').innerHTML = `Total: $${cost}`;
+       }
+       </script>
+    </body>
+    </html>

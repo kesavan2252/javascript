@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>Boolean</title>
+    </head>
+    <body>
+
+        
+        <script>
+            /*
+            true
+            false
+
+            console.log(3>5);
+            console.log(5===5); //use the === or !== operators for strict equality
+
+            const age = 16;
+            if (age >=18) {
+                console.log('You can drive');
+            } else if (age >=14) {
+                console.log('You can drive with a parent');
+            } else {
+                console.log('You cannot drive');
+            }
+            //truthy values
+            if(0){
+                console.log('false');
+            }
+            const value = 0;
+            if(value) {
+                console.log('This is truthy');
+            } else {
+                console.log('This is falsy');
+            }
+            */
+            /*
+            //falsy values
+            //0, '', null, undefined, NaN
+            console.log(Boolean(0)); //false
+            console.log(Boolean('')); //false
+            console.log(Boolean(null)); //false     
+            console.log(Boolean(undefined)); //false
+            console.log(Boolean(NaN)); //false
+            console.log(Boolean('Hello')); //true
+            console.log(Boolean(42)); //true
+            console.log(Boolean([])); //true
+            console.log(Boolean({})); //true
+
+            console.log('test'/5); //NaN
+            */
+
+
+            // if statement shortcuts
+            //ternary operator
+            const age = 16;
+            const canDrive = age >= 18 ? 'You can drive' : 'You cannot drive';
+            console.log(canDrive);
+            //short-circuit evaluation
+            //Guard Operator 
+            const isAdult = age >= 18 && 'You are an adult';
+            console.log(isAdult);
+            //Default Operator
+            const isTeenager = age < 18 || 'You are a teenager';
+            console.log(isTeenager);
+            //nullish coalescing operator
+            const userName = null;  
+            const displayName = userName ?? 'Guest';
+            console.log(displayName); // 'Guest'
+            //optional chaining
+            const user = {
+                name: 'John',
+                address: {
+                    // city: 'New York',
+                    country: 'USA'
+                }
+            };
+            const userCity = user.address?.city ?? 'Unknown';
+            console.log(userCity); // 'New York'
+        </script>
+    </body>
+    </html>

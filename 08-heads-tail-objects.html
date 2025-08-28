@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>Head Tail</title>
+    </head>
+    <body>
+            <p>Head - Tails</p>
+        <button onClick = "
+       playGame('Head');
+        ">
+            Head
+        </button>
+
+        <button onclick=" 
+        playGame('Tail');
+        "
+        >
+            Tail
+        </button>
+        <button onclick = "
+          score.wins = 0;
+          score.losses = 0;
+          localStorage.removeItem('score');
+          // reset the score in local storage
+          alert('Score has been reset');
+        ">
+            Reset Button
+        </button>
+        <script>
+            let score = JSON.parse(localStorage.getItem('score')) || {
+                wins: 0,
+                losses: 0
+            };
+            function playGame(playMove) {
+            let randomNumber = Math.random();
+            let computerMove = '';
+            if (randomNumber >=0 && randomNumber < 0.5) {
+                computerMove = 'Head';
+            } else if (randomNumber >=0.5 && randomNumber < 1) {
+                computerMove = 'Tail';
+            }
+            let guess = '';
+            if (computerMove === 'Head' ) {
+                guess = 'You win!';
+            } else {
+                guess = ' You Lose !';
+            }
+            alert(`You pick ${playMove} computerMove ${computerMove}.  ${guess}
+Wins: ${score.wins}, Losses: ${score.losses}`);
+            // now we will store the score in local storage
+                
+            if (playMove === computerMove) {
+                score.wins++;
+            } else {
+                score.losses++;
+            }
+            localStorage.setItem('score', JSON.stringify(score));
+            // this will store the score in local storage
+           
+        }
+
+        </script>
+    </body>
+</html>    

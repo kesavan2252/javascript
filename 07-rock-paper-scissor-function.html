@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>Rock Paper Scissors</title>
+    </head>
+    <body>
+        <h1>Rock Paper Scissors</h1>
+        <button onClick = "
+        playMove('Rock');
+        " >
+            Rock
+        </button>
+
+
+        <button onClick = "
+        playMove('Paper');        
+        " >
+            Paper
+        </button>
+
+
+        <button onClick = "
+        playMove('Scissors');
+        " >
+            Scissors
+        </button>
+
+        <script>
+        //let computerMove = ''; // this variable will hold the computer's move in global scope
+        
+        function playMove(playGame){
+            computerMove = pickComputerMove();
+            result = '';
+            if( playGame === 'Scissors'){
+
+                if( computerMove === 'Rock') {
+                    result = ('You Lose!');
+                } else if (computerMove === 'Paper') {
+                    result = ('You Win!');
+                } else if (computerMove === 'Scissors') {
+                    result = ('Tie!');
+                }
+            } else if(playGame === 'Paper'){
+                const computerMove = pickComputerMove();
+                let result = '';
+
+                if (computerMove === 'Rock') {
+                    result = 'You win';
+                } else if (computerMove === 'Paper') {
+                    result = 'Tie!';
+                } else if (computerMove === 'Scissors') {
+                    result = 'You Lose!';
+                }
+        
+            } else if(playGame === 'Rock'){
+                const computerMove = pickComputerMove();
+                let result = '';
+
+                if (computerMove === 'Rock') {
+                    result = 'You Win!';
+                } else if (computerMove === 'Paper') {
+                    result = 'You Lose!';
+                } else if (computerMove === 'Scissors') {
+                    result = 'You Win!';
+                }
+            }
+            alert(`You picked ${playGame}. Computer picked ${computerMove}. ${result}`);
+
+        }
+    
+        function pickComputerMove(){
+            let computerMove = ' ';
+            const randomNumber = Math.random();
+            if (randomNumber>=0 && randomNumber < 1/3){
+                computerMove = 'Rock';
+            } else if (randomNumber >=1 / 3  && randomNumber < 2/3) {
+                computerMove = 'Paper';
+            } else if (randomNumber >= 2 / 3 && randomNumber < 1) {
+                computerMove = 'Scissors';
+            }
+
+            return computerMove;
+        }
+        </script>
+    </body>
+    </html>

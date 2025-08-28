@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>Variales</title>
+    </head>
+    <body>
+
+        <button onClick="
+        console.log(`Card Quanity: ${cartQuantity}`);
+        " >
+            Show Quantity
+        </button>
+        
+        <button onClick="
+          cartQuantity = cartQuantity + 1;
+          console.log(`Card Quanity: ${cartQuantity}`);
+        ">
+            Add to cart
+        </button>
+        
+        <button onclick="
+          cartQuantity = cartQuantity + 2;
+          console.log(`Card Quanity: ${cartQuantity}`);
+        ">
+            +2
+        </button>
+        
+        <button onClick = "
+          cartQuantity = cartQuantity + 3;
+          console.log(`Card Quanity: ${cartQuantity}`);
+        ">
+            +3
+        </button>
+        
+        <button onClick = "
+        cartQuantity = 0 ;
+        console.log('Cart was reset');
+        console.log(`Card Quanity: ${cartQuantity}`);
+        ">
+            Reset Quantity
+        </button>
+        
+        
+        <script>
+            let cartQuantity = 0;
+
+            // let variable1 = 10;
+            // console.log(variable1);
+        
+            // // use calculation
+            // let add = 2 +2 ;
+            // console.log(add);
+        
+            // //we can add the variable + values
+            // let a = add +2;
+            // console.log(a);
+        
+            // //we can use string
+            // let msg= 'heloooo';
+            // console.log(msg);
+        </script>
+    </body>
+    </html>

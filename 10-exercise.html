@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>HTML_CSS-Exercise</title>
+         <style>
+            .cart-button {
+                background-color: rgb(255,216,20); 
+                border: none;
+                color: black;
+                padding: 10px 45px;
+                font-size: 16px;
+                margin: 4px 2px;
+                border-radius: 25px;
+                cursor: pointer;
+            }
+            .cart-button:hover {
+                background-color: rgb(255, 200, 0);
+            }
+            .uber-button{
+                border:none;
+                background-color:black;
+                color: white;
+                padding: 15px 25px;
+                font-size: 18px;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+            .uber-button:hover {
+                background-color: rgb(50, 50, 50);
+            }
+            .Schedule-btn {
+                background-color:whitesmoke;
+                border: none;
+                color: black;
+                padding: 15px 25px;
+                font-size: 16px;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+            .Schedule-btn:hover {
+                background-color: rgb(172, 160, 160);
+            }
+            .test {
+                background-color: lightblue;
+                border: none;
+                color: black;
+                padding: 10px 20px;
+                font-size: 16px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            .test:hover {
+                background-color: rgb(173, 216, 230);
+            }
+            .not-toggle {
+                background-color: rgb(199, 202, 206);
+                border: none;
+                color: black;
+                padding: 10px 20px;
+                font-size: 16px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            .is-toggle {
+                background-color: rgb(0, 0, 0);
+                color: white;
+                padding: 10px 20px;
+                font-size: 16px;
+                border-radius: 5px;
+                cursor: pointer;
+                border: none;
+            }
+            .toggle{
+                background-color: rgb(199, 202, 206);
+                border: none;
+                color: black;
+                padding: 10px 20px;
+                font-size: 16px;
+                border-radius: 5px;
+                cursor: pointer;
+
+            }
+            .toggled{
+                background-color: rgb(0, 0, 0);
+                color: white;
+                padding: 10px 20px;
+                font-size: 16px;
+                border-radius: 5px;
+                cursor: pointer;
+                border: none;
+            }
+
+            .no-toggle{
+                background-color: rgb(199, 202, 206);
+                border: none;
+                color: black;
+                padding: 10px 20px;
+                font-size: 16px;
+                border-radius: 5px;
+                cursor: pointer;
+
+            }
+            .toggledd{
+                background-color: rgb(0, 0, 0);
+                color: white;
+                padding: 10px 20px;
+                font-size: 16px;
+                border-radius: 5px;
+                cursor: pointer;
+                border: none;
+            }
+            .input-box{
+                border:black solid 1px;
+                padding:10px;
+                width:200px;
+                border-radius:8px;
+                margin-bottom:0px;
+                font-size:15px;
+            }
+
+            .calculate-button{
+                border:none;
+                padding:10px;
+                background-color:green;
+                color:white;
+                cursor:pointer;
+                font-size:15px;
+            }
+            .error {
+                color: red;
+                font-weight: bold;
+            }
+
+         </style>
+    </head>
+    <body>
+        <h1>HTML_CSS-Exercise</h1>
+        <p>In this exercise, we will learn how to use HTML and CSS together.</p>
+        <p>Amazon button</p>
+        <button class="cart-button">Add to cart</button>
+        <p>Uber button</p>
+        <button class="uber-button">Request now</button> <button class="Schedule-btn">Schedule for later</button>
+        <button class="js-button test">Test</button>
+        <p>change the button color to another with js</p>
+        <button class="js-game not-toggle" onclick="change()">Gaming</button>
+        <button class="js-music toggle" onclick="changed()">Music</button>
+        <button class="js-tech no-toggle" onclick="changes()">Tech</button>
+        <p>in this below button we can change only one button color</p>
+        <button class="js-toggle-btn js-game not-toggle" onclick="toggleButton(this)">Gaming</button>
+        <button class="js-toggle-btn js-music toggle" onclick="toggleButton(this)">Music</button>
+        <button class="js-toggle-btn js-tech no-toggle" onclick="toggleButton(this)">Tech</button>
+        <p>In this we show some err message below in the text not in the alert</p>
+        <input placeholder="cost of order" class="js-shipping-input input-box" onkeydown="
+        handlekeypress(event);" /> 
+        <button onclick="calculate(); " class="calculate-button">Calculate</button>
+        <p class = "js-shipping-cost"></p>
+        
+        <script>
+            function toggleButton(clickedBtn) {
+                const buttons = document.querySelectorAll('.js-toggle-btn');
+                buttons.forEach(btn => {
+                    // Remove all toggle classes
+                    btn.classList.remove('is-toggle', 'not-toggle', 'toggled', 'toggle', 'toggledd', 'no-toggle');
+                    // Set to default class for each button
+                    if (btn.classList.contains('js-game')) {
+                        btn.classList.add('not-toggle');
+                    } else if (btn.classList.contains('js-music')) {
+                        btn.classList.add('toggle');
+                    } else if (btn.classList.contains('js-tech')) {
+                        btn.classList.add('no-toggle');
+                    }
+                });
+
+                // Add toggled class to the clicked button
+                if (clickedBtn.classList.contains('js-game')) {
+                    clickedBtn.classList.remove('not-toggle');
+                    clickedBtn.classList.add('is-toggle');
+                } else if (clickedBtn.classList.contains('js-music')) {
+                    clickedBtn.classList.remove('toggle');
+                    clickedBtn.classList.add('toggled');
+                } else if (clickedBtn.classList.contains('js-tech')) {
+                    clickedBtn.classList.remove('no-toggle');
+                    clickedBtn.classList.add('toggledd');
+                }
+            }
+        </script> 
+        <script>
+            function handlekeypress(event){
+            if(event.key === 'Enter'){
+                calculate();
+            }
+        }
+            function calculate(){
+           const inputElement = document.querySelector('.js-shipping-input');
+           let cost = Number(inputElement.value); //in this we normally get the value from the dom is string so we can convert this into the number its called type coercion
+           if (cost < 0) {
+                document.querySelector('.js-shipping-cost').classList.add('error');
+                document.querySelector('.js-shipping-cost').innerText = 'Error: Cost cannot be negative';
+            } else if(cost < 40){
+             document.querySelector('.js-shipping-cost').classList.remove('error');
+             cost = cost + 10;
+             document.querySelector('.js-shipping-cost').innerHTML = `Total: $${cost}`;
+             
+            } else if(cost >= 40) {
+                document.querySelector('.js-shipping-cost').classList.remove('error');
+                document.querySelector('.js-shipping-cost').innerHTML = `Total: $${cost}`;
+            }
+       }
+       
+           let test = document.querySelector('.js-button').classList.contains('js-button');
+            console.log(test);
+
+            function change(){
+                const move = document.querySelector('.js-game');
+                if(move.classList.contains('not-toggle')) {
+                   move.classList.add('is-toggle');
+                   move.classList.remove('not-toggle');
+                } else if(move.classList.contains('is-toggle')) {
+                    move.classList.remove('is-toggle');
+                    move.classList.add('not-toggle');
+                    
+                }
+            }
+            function changed(){
+                const move = document.querySelector('.js-music');
+                if(move.classList.contains('toggle')) {
+                   move.classList.add('toggled');
+                   move.classList.remove('toggle');
+                } else if(move.classList.contains('toggled')) {
+                    move.classList.add('toggle');
+                    move.classList.remove('toggled');
+                    
+                }
+            }
+            function changes(){
+                const move = document.querySelector('.js-tech');
+                if(move.classList.contains('no-toggle')) {
+                   move.classList.add('toggledd');
+                   move.classList.remove('no-toggle');
+                } else if(move.classList.contains('toggledd')) {
+                    move.classList.add('no-toggle');
+                    move.classList.remove('toggledd');
+                    
+                }
+            }
+       </script>
+    </body>
+    </html>

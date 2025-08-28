@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>DOM</title>
+    </head>
+    <body>
+        <button>hello</button>
+        <button class="js-button">Second Button</button>
+        <!-- if we use the class selector we can use the js to cleary understand them -->
+
+        <script>
+       console.log(document.querySelector('button').innerHTML); // this will return the button element
+       document.querySelector('button')
+         .innerHTML = 'Click Me'; // this will change the button text
+       const buttonElement = document.querySelector('.js-button'); // this will return the second button element
+       console.log(buttonElement); // this will log the second button element
+
+
+
+
+
+       /*
+       //Dom is an another built-in object 
+       console.log(document.title)
+       document.title = 'DOM Example'; // this will change the title of the page
+       
+       console.log(document.body); // this will return the body element
+       console.log(typeof document.body); // this will return the type of the body element
+       console.log(document.body.innerHTML); // this will return the inner HTML of the body element       
+       document.body.innerHTML = 'changed'; // this will change the body content
+       // and also we can change the body content using innerHTML with we can use the tags <button> new button  </button>
+       //method = function saved inside an object  
+        */       
+       /*
+        document.body.innerHTML = 'change'; // this will change the body content
+        document.title = 'New Title'; // this will change the title of the page
+        */
+       </script>
+    </body>
+    </html>

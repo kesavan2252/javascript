@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>Exercise</title>
+    </head>
+    <body>
+
+        
+        <script>
+        /*
+        function convertToFarenheit(celsius){
+            
+            let farenheit = (celsius * 9/5) + 32
+            console.log(farenheit);
+        }
+        function convertToCelsius(farenheit){
+            let celsius = (farenheit - 32) * 5/9;
+            console.log(celsius);
+        }
+            convertToFarenheit(25);
+        convertToCelsius(86);
+        */
+
+        const basketball = {
+            price:2090
+        }
+        console.log(basketball);
+        console.log(basketball.price);
+        basketball.price = basketball.price + 500; // updating the price
+        console.log(basketball); // adding 500 to the price
+        basketball['delivery-items'] = '3 days';
+        console.log(basketball); // adding 
+        
+
+        const product1 = {
+            name : 'basketball',
+            price : 2090
+        }
+        const product2 = {
+            name : 'baseball',
+            price : 2100
+        }
+        function comparePrice(product1,product2) {
+            if(product1.price > product2.price) {
+                console.log(`${product1.name} is more expensive than ${product2.name}`);
+            } else if(product1.price < product2.price) {
+                console.log(`${product2.name} is more expensive than ${product1.name}`);
+            } else {
+                console.log(`${product1.name} and ${product2.name} have the same price`);
+            }
+        }
+        console.log(comparePrice(product1, product2));
+        // now  we use the repeat strings multiple times 
+        let msg = 'Multiple ';
+        console.log(msg.repeat(3)); // this will repeat the string 3 times
+        // now we use lower case
+        console.log(msg.toLowerCase()); // this will convert the string to lower case
+        
+        </script>
+    </body>
+    </html>

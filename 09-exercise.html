@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>DOM-Exercise</title>
+    </head>
+    <body>
+        <h1>DOM Exercise</h1>
+        <p>In this we will learn how to use the DOM in the javascript</p>
+        <button class="js-a">9a</button>
+        <button class="js-let">9b</button>
+        <p>change the button to text in the below</p>
+        <button onclick="document.querySelector('.js-updateText').innerHTML = 'You Select Head';" class="js-head">Head</button>
+        <button onclick="document.querySelector('.js-updateText').innerHTML = 'You Select Tails';" class="js-tail">Tails</button>
+        <p class="js-updateText"></p>
+        <p>Enter your name using submit and enter to shows that values </p>
+        <input type="text" placeholder="Name" class="js-input" onkeypress="if(event.key === 'Enter'){ show(); }">  <button onclick="show()">Submit</button>
+        <p class="output"></p>
+        <p>in this we enter the values will appear </p>
+        <input type="text" placeholder="Name" onkeyup="showa()" class="js-output">
+        <p class="outputs"></p>
+
+        
+        <script>
+            const letter = document.querySelector('.js-a');
+            console.log(letter);
+
+            document.querySelector('.js-let').innerHTML = '9b-done';
+            function show(){
+                let name = document.querySelector('.js-input').value;
+                document.querySelector('.output').innerHTML = 'Hello ' + name;
+                // document.querySelector('.js-input').value = '';
+
+            }
+            function showa(){
+                let name = document.querySelector('.js-output').value;
+                document.querySelector('.outputs').innerHTML =  name;
+                 
+
+            }
+
+            
+       </script>
+    </body>
+    </html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Advanced Functions</title>
+</head>
+<body>
+    <h1>Advanced Functions</h1>
+    <!-- <button class="js-text">Click</button> -->
+    
+
+    <script>
+        /*
+        function greeting(){
+            console.log('Hello World');
+        }
+        greeting();
+        //this is a function declaration
+        //function are also a values like in the string numbers boolean 
+        //we can store them in variables
+        //name is optional it is used for debugging not necessary we can leave it blank
+        const fun = function (){ 
+            console.log('Hello from a function expression');
+        };
+        console.log(fun);
+        fun();
+        //we can also pass functions as arguments to other functions
+
+        const obj1 = { //this is an object 
+            name:'obj1',
+            fun:function(){ //this is called a method to save a function inside an object 
+                console.log('Hello from obj1');
+            },
+        };
+        obj1.fun();
+        
+        function callFun(fun){ //this function takes another function as an argument
+            console.log(fun);
+        }
+        callFun(123); //we can pass any value as an argument
+        callFun('Hello');
+        //we can pass a function as an argument
+        callFun(function(){ //we can pass a function as an argument
+            console.log('Hello from a function passed as an argument');
+        });
+        */
+       /*
+       //SetTimeout function example
+        //the above function is called callback function
+        //we can also return a function from another function
+        //setimeout is a built in function that takes a function as an argument and a time in milliseconds
+        setTimeout(function(){ //this function will be called after 5000 milliseconds
+            console.log('Hello from setTimeout');
+        },5000);
+        */
+       /*
+       //ForEach loop example 
+       [
+        'apple',
+        'banana',
+        'cherry'
+       ].forEach(function(fruit,index){ //this function will be called for each element in the array
+            console.log(fruit,index);
+       });
+       //forEach is a built in function that takes a function as an argument
+       //the function takes two arguments the first is the element and the second is the index
+       */
+      /*
+        //Arrow Function examples
+        const fal = (param) => {
+            console.log(param);
+        };
+        fal('twide');
+        //we can also use the multiple parameters and in one parameters 
+        //one param 
+        const oneParam = one =>{
+            console.log(one);
+            console.log('one param');
+        }
+        oneParam(1243);
+        //console.log(oneParam(12));
+        //oneline arrow function 
+        const val = () => 3+3;
+        console.log(val());
+        */
+       /*
+       //AddEventListener is better than onlick attribute
+        const buttoneElement = document.querySelector('.js-text');
+        const buttonElement = () => {
+            console.log('click');
+        };
+        buttoneElement.addEventListener('click',buttonElement);
+        buttoneElement.removeEventListener('click',buttonElement);
+        buttoneElement.addEventListener('click',()=>{
+            console.log('clikkk');
+        });
+        */
+       //filter example
+         
+       console.log([-1,3,5].filter((value,index)=>{
+            return true;
+       }));
+       
+       //to remove the positive numbers from the above
+       console.log([-1,3,5].filter((value,index)=>{
+           /*
+           if (value>=0) {
+            return true;
+           } else {
+            return false;
+           }
+            */
+           return value>=0; //it will true it return true if not return false;
+       }));
+           //map example
+       console.log([1,1,3].map((value,index) => {
+        return value * 2; //it will return the value and we can change 
+       }));
+
+
+
+    
+    </script>
+</body>
+</html>

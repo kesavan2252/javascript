@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Arrays and Loops Exercises</title>
+</head>
+<body>
+    <h1>Arrays and Loops Exercises</h1>
+    <script>
+        /*
+        const arr = [1, 2, 3, 4, 5];
+        arr[4] = 99; 
+        console.log("Modified array:", arr);
+        // create a function to return the last value in the array
+        function getLastValue(arr) {
+            return arr[arr.length - 1];
+        }
+        getLastValue(arr);
+        console.log("Last value in the array:", getLastValue(arr));
+        getLastValue([23,5,2,6]);
+        console.log("Last value in the array:", getLastValue([23, 5, 2, 6]));
+        console.log(getLastValue(['goodbye', 'hello', 'hi']));
+        // function to swap the first and last elements of an array
+        const val = [1,2,4,6];
+        console.log("Original array:", val);
+        console.log("Swapped array:", swapFirstAndLast(val));
+        function swapFirstAndLast(arr) {
+            if (arr.length < 2) return arr; // No swap needed for arrays with less than 2 elements
+            const first = arr[0];
+            const last = arr[arr.length - 1];
+            arr[0] = last;
+            arr[arr.length - 1] = first;
+            return arr;
+        }
+        console.log(swapFirstAndLast(val));
+        */
+       /*
+       //Now we use the loops 
+       for(let i = 0;i<=10;i++){
+           console.log(i);
+           i+=1;
+       }
+       // Example of a loop that counts down from 5 to 1
+       for(let i = 5;i>0;i--){
+        console.log(i);
+       }
+       let i = 0;
+       while(i<10){
+           console.log(i);
+           i+=2; // Increment by 2
+       }
+       // Example of a while loop that counts down from 5 to 1
+       let j = 5;
+        while(j > 0) {
+            console.log(j);
+            j--; // Decrement by 1
+        }
+        */
+       /*
+        const nums = [1,2,3];
+        let numPlusone = [];
+        for(let i =0;i<nums.length;i++){
+            numPlusone.push(nums[i]+1);
+        }
+        console.log(numPlusone);
+     
+        function incrementArray(nums){
+        let numPlusone = [];
+        for(let i =0;i<nums.length;i++){
+            numPlusone.push(nums[i]+1);
+        }
+        
+        return numPlusone;
+        }
+        console.log(incrementArray([3,4,5]));
+        console.log(incrementArray([-1,0,3,4000,5]));
+        */
+       /*
+        //array exercise
+        const arr = ['hello','world','good','hi','good','do'];
+        let found = false;
+        for(let i = 0; i < arr.length; i++) {
+            if (arr[i] === 'for') {
+                console.log('Found it at index', i);
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            console.log(-1);
+        }
+       */ 
+       /*
+       //create a function to found the word with the array in the arguments 
+       function findIndex(arr, word){
+        for(let i = 0; i<arr.length;i++){
+            if(arr[i] === word){
+                return i; // Return the index if the word is found
+                break;
+            } 
+        }
+        return -1; // Return -1 if the word is not found
+       }
+       console.log(findIndex(['hello','world','good','hi','good','do'], 'good')); 
+       console.log(findIndex(['hello','world','good','hi','good','do'], 'for')); 
+       */
+    /*
+      // create a function to remove the selected one to remove
+    function removeEgg(foods, word) {
+        // Create a new array excluding all occurrences of 'word'
+        const result = [];
+        for (let i = 0; i < foods.length; i++) {
+            if (foods[i] !== word) {
+                result.push(foods[i]);
+            } else {
+                console.log(`Removed: ${foods[i]} at index ${i}`);
+            }
+        }
+        return result;
+    }
+    console.log(removeEgg(['egg','bread','milk','egg'], 'egg'));
+    */
+  /*
+    //create a function to remove the first two occurrences of a word from an array
+    
+    function removeFirstTwo(arr, word) {
+        // The original code does not work because arr.splice(arr[i],2) uses the value instead of the index,
+        // and it removes two elements at the wrong position; also, breaking after the first match only removes one occurrence.
+        // Instead, we should skip the first two occurrences of the word while building the result array.
+        let result = [];
+        let count = 0;
+        
+        for (let i = arr.length; i >0; i--) {
+            if (arr[i] === word && count < 2) {
+                count++; // Skip this occurrence (do not add to result)
+                continue;
+            }
+            result.push(arr[i]); // Add to result if not one of the first two occurrences
+        }
+        return result; // Return the modified array without the first two occurrences of the word
+    }
+    console.log(removeFirstTwo(['egg','bread','egg','milk','Jam','egg'], 'egg'));
+    */
+   /*
+    // create a function to remove the first two occurrences of a word from an array
+    // The original code does not work because arr.splice(arr[i],2) uses the value
+    // create a copy of the array using slice and then remove the first two occurrences of the word
+    // and it removes two elements at the wrong position; also, breaking after the first match
+    
+    function removeFirstTwo(arr, word) {
+        // Create a copy of the array to avoid modifying the original
+        const arrCopy = arr.slice(); 
+        let count = 0;
+        for (let i = 0; i < arrCopy.length; i++) {
+            if (arrCopy[i] === word && count < 2) {
+                arrCopy.splice(i, 1);
+                count++;
+                i--; // Adjust index after removal
+            }
+        }
+        return arrCopy;
+    }
+    console.log(removeFirstTwo(['egg','bread','egg','milk','Jam','egg'], 'egg'));
+    */
+        /*
+    // fizz buzz exercise
+    // The original code only logs 'buzz' for numbers divisible by 3 and 'fizz' for numbers divisible by 5,
+    // but does not replace the numbers in the array or store the results.
+    // Also, it logs the number every time, so both the string and the number are logged.
+    // The correct approach is to replace the number in the array with 'fizz', 'buzz', or 'fizzbuzz' as needed.
+
+    const arr = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+    let arrcopy = arr.slice();
+    for(let i = 0; i < arrcopy.length; i++) {
+        if(arrcopy[i] % 3 === 0 && arrcopy[i] % 5 === 0) {
+            arrcopy[i] = 'fizzbuzz';
+        } else if(arrcopy[i] % 3 === 0) {
+            arrcopy[i] = 'fizz';
+        } else if(arrcopy[i] % 5 === 0) {
+            arrcopy[i] = 'buzz';
+        }
+    }
+    console.log(arrcopy);
+    */
+   
+    </script>
+</body>
+</html>

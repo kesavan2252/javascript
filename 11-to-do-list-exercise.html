@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>To-Do List exercise</title>
+</head>
+<body>
+    <h1>To-Do List Exercise</h1>
+    <p>This page will demonstrate how to create a simple to-do list using JavaScript.</p>
+    <p>To Do list: Practice 1</p>
+    <input type="text" placeholder="Todo name" class="js-input"> <button class="js-validate" onclick="add()">Add</button>
+    
+    <p>Todo list: Practice 2</p>
+    <input type="text" placeholder="Todo name" class="js-inputs-practice2"> <button class="js-validate" onclick="changePractice2()">Add</button>
+    <div class="render-todos"></div>
+     
+    <p>Todo list: actual</p>
+    <input type="text" placeholder="Todo name" class="js-inputs-actual"> 
+    <input type="date" class="js-date-input">
+
+    <button class="js-validates" onclick="changes()">Add</button>
+    <div class="render-todo"></div>
+    <script>
+        /*
+        main idea in javascript 
+          * save the data 
+          * Generate the HTML 
+          * Make interactive 
+        */
+       
+        const todos = []; // Array to hold the to-do items
+        function add(){
+            const inputElement = document.querySelector('.js-input');
+            const name = inputElement.value;
+            todos.push(name); // Add the new to-do item to the array
+            console.log(todos); 
+            inputElement.value = ''; // Clear the input field after adding
+            
+        }
+
+        // Function to render the to-do list
+        const todolists = [];
+        function change(){
+            let inputElement = document.querySelector('.js-inputs');
+            let name = inputElement.value;
+            todolists.push(name); // Add the new to-do item to the array
+            
+            let todolisthtml = '';
+            for(let i =0;i<todolists.length;i++){
+                const value = todolists[i];
+                const html = `<p>${value}</p>`; // Create HTML for each to-do item
+                //console.log(`Todo at index ${i} is ${value}`);
+                todolistshtml += html; // Append the HTML for each item to the string
+               
+                
+            }
+            //we use the div to show the todo list p tag is not good for this
+            document.querySelector('.render-todo').innerHTML = todolisthtml; // Render the to-do list in the HTML
+            inputElement.value = ''; // Clear the input field after adding
+        }
+        
+        const todolist = [{
+                name: 'Example Task',
+                date: '2023-10-01',
+            },
+            {
+                name: 'Another Task',
+                date: '2023-10-02',
+            }]; // Example initial to-do list
+           
+        function changes() {
+            let inputElement = document.querySelector('.js-inputs-actual');
+            let inputDate = document.querySelector('.js-date-input');
+            let name = inputElement.value;
+            let date = inputDate.value;
+
+            // Only add if name is not empty
+            if (name) {
+                todolist.push({
+                    name: name,
+                    date: date
+                });
+            }
+
+            renderTodoList();
+            inputElement.value = '';
+            if (inputDate) inputDate.value = '';
+        }
+
+        // Helper function to render the todo list and attach delete handlers
+        function renderTodoList() {
+            let todolisthtml = '';
+            for (let i = 0; i < todolist.length; i++) {
+                const { name, date } = todolist[i];
+                todolisthtml += `
+                    <p>
+                        ${name} 
+                        ${date}
+                        <button onclick="deleteTodo(${i})">Delete</button>
+                    </p>
+                `;
+            }
+            document.querySelector('.render-todo').innerHTML = todolisthtml;
+        }
+
+        // Delete function
+        function deleteTodo(index) {
+            todolist.splice(index, 1);
+            renderTodoList();
+        }
+
+        // Initial render
+        renderTodoList();
+    
+        
+    </script>
+</body>
+</html>
