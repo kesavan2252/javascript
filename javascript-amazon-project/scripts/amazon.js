@@ -5,7 +5,7 @@ const products = [{
         stars:4.5,
         count:87
     },
-    pricePaise: 1090
+    pricePaise: 120
 },{
     image:'images/products/intermediate-composite-basketball.jpg',
     name :'Intermediate Size Basketball',
@@ -45,7 +45,7 @@ products.forEach((products)=>{
           </div>
 
           <div class="product-price">
-            ${products.pricePaise}
+           Rs.${products.pricePaise}
           </div>
 
           <div class="product-quantity-container">
