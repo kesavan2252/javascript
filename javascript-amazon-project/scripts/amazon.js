@@ -60,15 +60,18 @@ products.forEach((products)=>{
 document.querySelector('.js-product-list').innerHTML = productHTML;
 
 
-
+updateCartQuantity();
 
 function updateCartQuantity(){
-  let cartQuantity =  0;
-            cart.forEach((item)=>{
-                cartQuantity += item.quantity;
+  let cartQuantity = 0 ;
+             
+  cart.forEach((item)=>{
+              cartQuantity += item.quantity;
             });
-            document.querySelector('.js-cart-quantity')
+            document.querySelector('.js-cart-s')
                 .innerHTML = cartQuantity;
+
+  
   //          console.log(cartQuantity); 
 };
 
