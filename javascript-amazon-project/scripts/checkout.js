@@ -1,7 +1,8 @@
 import { cart,
   removeFromCart,
   calculateCartQuantity,
-  updateQuantity} from '../data/cart.js';
+  updateQuantity ,
+  updateDeliveryOption} from '../data/cart.js';
 import { products  } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
@@ -101,10 +102,12 @@ function deliveryOperationHTML(matchingProduct, cartItem){
       const priceString = delieveryOption.priceCents === 0 ? 'FREE Shipping' : `$${formatCurrency(delieveryOption.priceCents)}`;
       const ischecked = delieveryOption.id === cartItem.deliveryOptionId ;
       html+= `
-        <div class="delivery-option">
+        <div class="delivery-option js-delivery-option"
+          data-product-id="${matchingProduct.id}"
+          data-delivery-option-id="${delieveryOption.id}">
           <input type="radio" 
-          ${ischecked ? 'checked' : ' '}
-          class="delivery-option-input"
+            ${ischecked ? 'checked' : ''}
+            class="delivery-option-input"
             name="delivery-option-${matchingProduct.id}">
           <div>
             <div class="delivery-option-date">
@@ -180,10 +183,19 @@ document.querySelectorAll('.js-update-link')
       );
       quantityLabel.innerHTML = newQuantity;
 
-      updateQuantity();
+      
     });
   });
 
-const today = dayjs();
-const deliveryDate = today.add(7,'days');
-console.log(deliveryDate.format('dddd, MMMM D'));
+// const today = dayjs();
+// const deliveryDate = today.add(7,'days');
+// console.log(deliveryDate.format('dddd, MMMM D'));
+
+document.querySelectorAll('.js-delivery-option')
+  .forEach((element)=>{
+    element.addEventListener('click',()=>{
+      const { productId, deliveryOptionId} = element.dataset;
+      console.log(productId, deliveryOptionId);
+      updateDeliveryOption(productId, deliveryOptionId);
+    })
+});
