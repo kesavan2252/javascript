@@ -1,4 +1,4 @@
-export const delieveryOptions = [
+export const deliveryOptions = [
   {
     id: '1',
     deliveryDate :7,
@@ -20,3 +20,13 @@ export function getDeliveryOption(optionId){
     return matchingOption;
 }
 
+export function getDeliveryOptions(deliveryOptionId){
+  let deliveryOption;
+    
+    deliveryOptions.forEach((option)=>{
+        if(option.id === deliveryOptionId){
+            deliveryOption = option;
+        }
+    });
+    return deliveryOption || deliveryOptions[0];
+};
