@@ -7,7 +7,7 @@ import { products , getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions, getDeliveryOptions} from '../utils/deliveryOptions.js';
-
+import { paymentSummary } from './paymentSummary.js';
 
 export function renderOrderSummary(){
     
@@ -127,6 +127,8 @@ document.querySelectorAll('.js-delete-link')
         );
         container.remove();
         //console.log(container);
+
+        paymentSummary();
     });
 });
 
@@ -140,8 +142,8 @@ document.querySelectorAll('.js-update-link')
         `.js-cart-item-container-${productId}`
       );
       container.classList.add('is-editing-quantity');
+      paymentSummary();
     })
-
   });
 
   document.querySelectorAll('.js-save-link')
@@ -169,7 +171,7 @@ document.querySelectorAll('.js-update-link')
         `.js-quantity-label-${productId}`
       );
       quantityLabel.innerHTML = newQuantity;
-
+      paymentSummary();
       
     });
   });
@@ -185,6 +187,7 @@ document.querySelectorAll('.js-delivery-option')
       console.log(productId, deliveryOptionId);
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
+        paymentSummary();
     });
 });
 
