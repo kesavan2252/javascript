@@ -8,6 +8,8 @@ import { formatCurrency } from './utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {delieveryOptions} from './utils/delieveryOptions.js';
 
+
+function renderOrderSummary(){
 let SummaryCartHTML = ' ';
 
 calculateCartQuantity();
@@ -197,5 +199,9 @@ document.querySelectorAll('.js-delivery-option')
       const { productId, deliveryOptionId} = element.dataset;
       console.log(productId, deliveryOptionId);
       updateDeliveryOption(productId, deliveryOptionId);
-    })
+      renderOrderSummary();
+    });
 });
+}
+
+renderOrderSummary();
