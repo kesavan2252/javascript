@@ -1,5 +1,18 @@
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {cart} from '../data/cart.js';
 import {products} from '../data/products.js';
+
+//const today = dayjs();
+//const deliveryDate = today.add(5,'days');
+//const dateString = deliveryDate.format('dddd, MMMM D');
+
+
+const today = dayjs();
+//const date = today.format('dddd, MMMM D');
+//console.log(date);
+const date = today.add(1,'month');
+console.log(today.format('M, D'));
+console.log(date.format('M, D'));
 
 let productHTML = ' ';
 products.forEach((products)=>{
