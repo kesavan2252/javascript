@@ -1,4 +1,4 @@
-import { formatCurrency } from "../scripts/utils/money.js";
+import { formatCurrency } from "../../scripts/utils/money.js";
 
 
 describe('test Suite : format Currency', () =>{
@@ -8,5 +8,9 @@ describe('test Suite : format Currency', () =>{
 
     it('test with 0 ', () => {
         expect(formatCurrency(0)).toEqual('0.00');
+    });
+
+    it('test with round up ',() =>{
+        expect(formatCurrency(2000.5)).toEqual('20.01');
     });
 });
