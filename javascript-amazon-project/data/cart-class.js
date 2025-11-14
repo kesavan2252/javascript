@@ -1,16 +1,15 @@
 
 class Cart {
   cartItems;
-  localStorageKey;
+  #localStorageKey;
 
   constructor(localStorageKey) {
-    this.localStorageKey = localStorageKey;
-
-    this.loadFromCart();
+    this.#localStorageKey = localStorageKey;
+    this.#loadFromCart();
   }
 
-  loadFromCart() {
-    this.cartItems = JSON.parse(localStorage.getItem(this.localStorageKey));
+  #loadFromCart() {
+    this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey));
 
     if (!this.cartItems) {
       this.cartItems = [
@@ -29,7 +28,7 @@ class Cart {
   }
 
   saveToCart() {
-    localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItems));
+    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
   }
 
   calculateCartQuantity() {
@@ -113,7 +112,8 @@ class Cart {
 const cart = new Cart('cart-oop');
 const businesscart = new Cart('cart-business');
 
-
+//cart.#localStorageKey= 'test-private-property';
+//to check the private property is working or not
 
 console.log(cart);
 console.log(businesscart);
