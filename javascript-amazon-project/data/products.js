@@ -79,6 +79,26 @@ console.log()
 //   });
 // console.log(product1);
 
+/*
+const today = new Date();
+console.log(today);
+console.log(today.toDateString());
+*/
+// this is the built-in class called Date
+
+/*
+// now we look deep to this keyword
+
+console.log(this);
+//it will show window object in the browser and in outside of the object it will show undefined 
+//like this
+const object {
+  a : 12;
+  b: this.a;
+}
+// it will show error because this is outside of the object there is not point to the object 
+*/
+
 
 export const products = [
   {
