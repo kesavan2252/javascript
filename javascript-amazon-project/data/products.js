@@ -99,7 +99,36 @@ const object {
 // it will show error because this is outside of the object there is not point to the object 
 */
 
+export let products = [];
 
+export function loadProducts(fun){
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener('load',() =>{
+    products = JSON.parse(xhr.response).map((productDetails) => {
+      if(productDetails.type === "clothing"){
+        return new Clothing(productDetails);
+      }
+      return new Product(productDetails);
+      });
+      console.log('load products');
+
+      fun();
+  });
+
+  xhr.open('GET', 'https://supersimplebackend.dev/products');
+  xhr.send();
+
+}
+
+
+
+
+
+
+
+
+/*
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -769,3 +798,5 @@ export const products = [
 //now we convert each product object in the array to an instance of the Product class and export the array of Product instances
 
 //console.log(products);
+*/
+
