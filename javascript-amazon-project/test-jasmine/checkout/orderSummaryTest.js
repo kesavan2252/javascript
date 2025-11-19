@@ -1,5 +1,7 @@
 import { renderOrderSummary } from '../../scripts/checkout/orderSummary.js';
 import {loadFromCart } from '../../data/cart.js';
+import { loadProducts } from '../../data/products.js';
+
 
 
 describe('test suite: Order Summary', () =>{

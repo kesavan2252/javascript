@@ -1,11 +1,53 @@
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { paymentSummary } from "./checkout/paymentSummary.js";
 import {loadProducts} from '../data/products.js';
+import { loadCart } from "../data/cart.js";
 // import '../data/cart-oop.js';
 //import '../data/cart-class.js';
 // import '../data/backend-pratice.js';
 
-loadProducts(() =>{
+
+//we use promise all to run the multiple promises in parallel
+Promise.all([
+    new Promise((resolve) =>{
+    loadProducts(() =>{
+     resolve();
+    });
+   }),
+   new Promise((resolve) =>{
+        loadCart(() =>{
+            resolve();
+        })
+    })
+]).then(() =>{
     renderOrderSummary();
     paymentSummary();
 });
+
+/*
+new Promise((resolve) =>{
+    loadProducts(() =>{
+     resolve();
+    });
+}).then(() => {
+    return new Promise((resolve) =>{
+        loadCart(() =>{
+            resolve();
+        })
+    });
+}).then(() =>{
+    renderOrderSummary();
+    paymentSummary();
+
+});
+*/
+
+/*
+loadProducts(() =>{
+    loadCart(() =>{
+    renderOrderSummary();
+    paymentSummary();
+    });
+});
+//this is leads to the nested callback hell so we use promise and resolve above for to load the cart after loading the products
+*/
