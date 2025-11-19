@@ -8,13 +8,19 @@ import { loadCart } from "../data/cart.js";
 
 // now we learn about the async await syntax 
 async function loadpage(){
-    await loadProductsFetch();  //it waits for the promise to resolve
 
-    await new Promise((resolve) =>{
-        loadCart(() =>{
-            resolve();
-        })
-    });
+    try{
+
+        await loadProductsFetch();  //it waits for the promise to resolve
+    
+        await new Promise((resolve) =>{
+            loadCart(() =>{
+                resolve();
+            })
+        });
+    } catch(error){
+        console.error('Error loading page data:', error);
+    }
 
     renderOrderSummary();
     paymentSummary();

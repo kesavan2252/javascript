@@ -116,37 +116,47 @@ export function loadProductsFetch(){
       return new Product(productDetails);
       });
       console.log('load products with fetch');
-  })
+  }).catch((error) =>{
+    console.error('Error loading products from backend');
+  });
+  
  return promise;
 };
-loadProductsFetch().then(() =>{
-  console.log('next steps after loading products');
-});
+
+
+loadProductsFetch();
+
+
+
+
 
 /*
-
+//in this is callback function version
 export function loadProducts(fun){
   const xhr = new XMLHttpRequest();
-
+  
   xhr.addEventListener('load',() =>{
     products = JSON.parse(xhr.response).map((productDetails) => {
       if(productDetails.type === "clothing"){
         return new Clothing(productDetails);
-      }
-      return new Product(productDetails);
-      });
-      console.log('load products');
-
-      fun();
-  });
-
-  xhr.open('GET', 'https://supersimplebackend.dev/products');
+        }
+        return new Product(productDetails);
+        });
+        console.log('load products');
+        
+        fun();
+        });
+        
+    xhr.addEventListener('error', () =>{
+        console.error('Error loading products from backend');
+    });
+  xhr.open('GET', 'https://superszimplebackend.dev/products');
   xhr.send();
 
 }
+loadProducts();
 
 
-*/
 
 
 
