@@ -1,11 +1,29 @@
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { paymentSummary } from "./checkout/paymentSummary.js";
-import {loadProducts,loadProductsFetch} from '../data/products.js';
+import {loadProductsFetch} from '../data/products.js';
 import { loadCart } from "../data/cart.js";
 // import '../data/cart-oop.js';
 //import '../data/cart-class.js';
 // import '../data/backend-pratice.js';
 
+// now we learn about the async await syntax 
+async function loadpage(){
+    await loadProductsFetch();  //it waits for the promise to resolve
+
+    await new Promise((resolve) =>{
+        loadCart(() =>{
+            resolve();
+        })
+    });
+
+    renderOrderSummary();
+    paymentSummary();
+
+}
+
+loadpage();
+
+/*
 
 //we use promise all to run the multiple promises in parallel
 Promise.all([
@@ -19,6 +37,8 @@ Promise.all([
     renderOrderSummary();
     paymentSummary();
 });
+
+*/
 
 /*
 new Promise((resolve) =>{

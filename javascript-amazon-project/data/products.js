@@ -123,7 +123,7 @@ loadProductsFetch().then(() =>{
   console.log('next steps after loading products');
 });
 
-
+/*
 
 export function loadProducts(fun){
   const xhr = new XMLHttpRequest();
@@ -146,7 +146,7 @@ export function loadProducts(fun){
 }
 
 
-
+*/
 
 
 
